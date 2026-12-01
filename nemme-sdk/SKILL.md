@@ -69,7 +69,7 @@ await client.init({
       console.error(error);
     },
   },
-  deactivate: false,                  // Optional: disable SDK entirely
+  deactivate: false,                  // Optional: true disables the SDK. Use a boolean, not the string 'false'
   trackUrlParamChanges: true,         // Optional: treat the query string as part of the page identity
   getPage: () => window.location.href // Optional: custom page URL getter
 });
@@ -589,7 +589,8 @@ await client.init({
 2. Check `client.initialized` — if `false`, check `client.lastInitError`
 3. Enable `debug: true` to see validation warnings in the console
 4. Verify the `clientKey` is correct
-5. Verify the `eventKey` matches an event defined in Nemme Studio
+5. Add the full domain of the page, with its subdomain and any non-standard port, to the allowed domains in Nemme Studio. For example, add `app.example.com`, not `example.com`. A failed `init()` logs the domain that the API rejected
+6. Verify the `eventKey` matches an event defined in Nemme Studio
 
 ### Events silently dropped
 
